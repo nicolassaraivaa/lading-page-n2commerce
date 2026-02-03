@@ -85,7 +85,7 @@ export default function Header() {
               onClick={() => scrollToSection("inicio")}
               className="flex items-center gap-2 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary-500 to-primary-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 text-white font-bold tracking-tighter">
+              <div className="w-9 h-9 rounded-md bg-primary/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 text-white font-bold tracking-tighter">
                 N2
               </div>
               <span className="text-xl font-semibold text-white tracking-tighter">

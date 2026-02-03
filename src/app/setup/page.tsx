@@ -47,7 +47,6 @@ export default async function SetupPage({ searchParams }: SetupPageProps) {
   const priceId = Array.isArray(plan) ? plan[0] : plan;
 
   // Case 1: Payment Success (Session ID present)
-  // Case 1: Payment Success (Session ID present)
   if (sessionId) {
     console.log("SetupPage: Checking session", sessionId);
 
@@ -82,9 +81,6 @@ export default async function SetupPage({ searchParams }: SetupPageProps) {
         "SetupPage: Found PendingID, attempting processing...",
         pendingId,
       );
-      // We import processRegistration dynamically or at top level if possible (it's server side)
-      // Since we are in a server component (SetupPage), we can call the action logic directly.
-      // However, processRegistration is in src/lib, so we need to import it.
       try {
         const { processRegistration } =
           await import("@/lib/process-registration");
@@ -119,7 +115,7 @@ export default async function SetupPage({ searchParams }: SetupPageProps) {
   // Case 2: No Session, but Plan selected (Setup Flow)
   if (priceId) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 text-black py-10">
+      <div className="min-h-screen flex items-center justify-center bg-[#111521] text-black py-10">
         <Suspense fallback={<div>Carregando...</div>}>
           <SetupContent priceId={priceId} />
         </Suspense>
@@ -132,24 +128,30 @@ export default async function SetupPage({ searchParams }: SetupPageProps) {
 }
 
 import { SetupForm } from "@/components/setup/setup-form";
+import Link from "next/link";
+import { HelpDialog } from "@/components/setup/help-dialog";
 
-// Client component for the UI
 function SetupContent({ priceId }: { priceId: string }) {
   return (
-    <div className="max-w-3xl w-full bg-white p-8 rounded-2xl shadow-xl text-center">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2 text-gray-900">
-          Configuração da Loja
-        </h1>
-        <p className="text-gray-600">
-          Preencha os dados abaixo para criar sua loja e prosseguir para o
-          pagamento.
-        </p>
+    <>
+      <div className="max-w-3xl relative w-full mx-auto max-sm:px-5">
+        <header className="mb-10 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-9 h-9 rounded-md bg-primary/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 text-white font-bold tracking-tighter">
+              N2
+            </div>
+            <span className="text-xl font-semibold text-white tracking-tighter">
+              Commerce
+            </span>
+          </Link>
+          <div>
+            <HelpDialog />
+          </div>
+        </header>
+        <div className="w-full">
+          <SetupForm priceId={priceId} />
+        </div>
       </div>
-
-      <div className="bg-gray-50 p-6 rounded-lg border border-gray-100 text-left">
-        <SetupForm priceId={priceId} />
-      </div>
-    </div>
+    </>
   );
 }
